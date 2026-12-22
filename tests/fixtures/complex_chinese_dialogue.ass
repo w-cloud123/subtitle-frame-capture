@@ -1,0 +1,20 @@
+[Script Info]
+Title: 中文排版与字体附件验收
+ScriptType: v4.00+
+PlayResX: 854
+PlayResY: 480
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: 对白,Source Han Serif CN,33,&H00FFFFFF,&H00FFFFFF,&H00222222,&H78000000,0,0,0,0,100,100,0,0,1,2.5,1.5,2,24,24,34,1
+Style: 高亮,Source Han Serif CN,39,&H0040DAFF,&H00FFFFFF,&H00222222,&H78000000,0,0,0,0,100,100,0,0,1,2.5,1.5,2,24,24,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.80,0:00:03.60,对白,,0,0,0,,{\an2\pos(427,446)}准备好了\N我们现在出发
+Dialogue: 1,0:00:01.60,0:00:03.30,对白,,0,0,0,,{\an7\pos(52,40)\1c&H70DCF0&}另一行出现在画面上方
+Dialogue: 0,0:00:03.60,0:00:06.84,高亮,,0,0,0,,{\kf45}镜{\kf45}头{\kf45}慢{\kf45}慢{\kf45}亮{\kf45}起
+Dialogue: 0,0:00:06.84,0:00:08.40,对白,,0,0,0,,{\an2\pos(427,446)}准备好了\N我们现在出发

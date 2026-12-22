@@ -1,0 +1,2 @@
+packaging/build_ffmpeg.sh text eol=lf
+packaging/build_ffmpeg_ass.sh text eol=lf

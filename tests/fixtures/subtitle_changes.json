@@ -1,0 +1,6 @@
+{
+  "long_line": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123",
+  "changed_letter_index": 15,
+  "replacement": "X",
+  "refresh_at_seconds": 3.0
+}

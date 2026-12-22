@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台词检索</title>
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="subtitle-box.css">
+  <script src="model-recovery.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="search-history.js" defer></script>
+  <script src="episode-browse.js" defer></script>
+  <script src="preview.js" defer></script>
+  <script src="subtitle-correction.js" defer></script>
+  <script src="manual-crop.js" defer></script>
+  <script src="subtitle-box.js" defer></script>
+  <script src="library-build.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>台词检索</span><span class="edition">整合版</span></div>
+      <div class="topbar-tools">
+        <p class="library-state" id="library-state" role="status">正在读取索引…</p>
+        <button type="button" class="preview-action" id="build-open" disabled>导入视频</button>
+        <button type="button" class="preview-action" id="subtitle-box-open" disabled>字幕框</button>
+        <button type="button" class="preview-action" id="browse-open" aria-controls="browse-panel" aria-expanded="false">台词浏览</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section id="welcome" hidden aria-labelledby="welcome-title">
+      <h1 id="welcome-title">先导入一集视频</h1>
+      <p>支持硬字幕识别、内嵌 ASS 和外挂 ASS。建库后可按台词或大意找画面。</p>
+      <button type="button" id="welcome-import">导入视频</button>
+      <p class="position">支持多选和跨盘导入。跨盘文件会记录完整路径，请保持盘符不变。</p>
+    </section>
+    <section id="search-workspace" class="search-section" aria-labelledby="search-title">
+      <h1 id="search-title">搜索台词</h1>
+      <form id="search-form" class="search-panel">
+        <label class="screen-reader" for="query">台词或想表达的意思</label>
+        <div class="query-row">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="query" type="search" placeholder="输入记得的台词，或想表达的意思" autocomplete="off" required>
+          <button id="submit-search" type="submit" disabled>搜索</button>
+        </div>
+        <div class="filter-row">
+          <label for="work">作品</label>
+          <select id="work" disabled><option value="">全部作品</option></select>
+          <label for="episode">集数</label>
+          <select id="episode" disabled><option value="">全部集数</option></select>
+        </div>
+      </form>
+      <details id="search-history">
+        <summary id="history-toggle">搜索历史</summary>
+        <div class="history-tools">
+          <p id="history-state" class="position" role="status" hidden></p>
+          <button type="button" class="preview-action" id="history-clear" hidden>清空历史</button>
+        </div>
+        <ol id="history-list"></ol>
+      </details>
+    </section>
+    <section id="model-recovery" class="notice model-recovery" hidden>
+      <p id="model-recovery-message" role="status"></p>
+      <button type="button" class="preview-action" id="model-recovery-download" hidden>下载模型</button>
+      <details id="model-recovery-manual">
+        <summary>手动离线恢复</summary>
+        <p>关闭程序。从同版便携包或已校验的同版模型恢复包解压出缺失文件。按包内相对路径补回程序目录中的 <code>models</code> 和 <code>rapidocr_onnxruntime/models</code>，再重新打开程序。恢复包的校验值见该版本发布页。</p>
+      </details>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div id="browse-workspace">
+      <aside id="browse-panel" aria-labelledby="browse-title" hidden>
+        <h2 id="browse-title">本集台词</h2>
+        <div class="browse-filters">
+          <label for="browse-work">作品</label>
+          <select id="browse-work" disabled></select>
+          <label for="browse-episode">集数</label>
+          <select id="browse-episode" disabled></select>
+        </div>
+        <p id="browse-status" class="position" role="status"></p>
+        <ol id="browse-results" class="results"></ol>
+      </aside>
+      <div id="result-workspace" class="result-workspace">
+      <section id="results-panel" aria-labelledby="results-title" hidden>
+        <header class="results-header">
+          <h2 id="results-title">检索结果</h2>
+          <p id="results-summary" role="status"></p>
+        </header>
+        <ol id="results" class="results"></ol>
+      </section>
+      <section id="preview-panel" class="preview-panel" aria-labelledby="preview-title" tabindex="-1" hidden>
+        <header class="preview-header">
+          <h2 id="preview-title">候选画面</h2>
+          <div class="preview-tools">
+            <button type="button" id="correction-open" class="preview-action">修正台词</button>
+            <button type="button" id="preview-close" class="preview-action">关闭预览</button>
+          </div>
+        </header>
+        <p id="preview-quote" class="preview-quote"></p>
+        <div class="preview-meta">
+          <p id="preview-source" class="position"></p>
+          <label class="crop-option"><input id="preview-crop" type="checkbox" checked> 裁掉黑边</label>
+        </div>
+        <p id="preview-message" class="notice" role="status" hidden></p>
+        <p id="preview-font-note" class="position" hidden>原字体不可用时，ASS 截图可能使用系统替代字体。</p>
+        <div id="relink-panel" hidden>
+          <button type="button" class="preview-action" id="relink-choose">重新定位原视频…</button>
+          <figure id="relink-figure" hidden>
+            <img id="relink-image" alt="所选视频在原台词时间点的画面">
+            <figcaption>
+              <p id="relink-source" class="position"></p>
+              <p>请核对画面和台词，确认这是原视频。</p>
+            </figcaption>
+            <div class="frame-controls">
+              <button type="button" class="preview-action" id="relink-confirm">确认更新路径</button>
+              <button type="button" class="preview-action" id="relink-cancel">取消重新定位</button>
+            </div>
+          </figure>
+        </div>
+        <div id="preview-export-tools">
+          <p id="frame-size" class="position" hidden></p>
+          <div class="frame-controls" id="frame-export" hidden>
+            <button type="button" class="preview-action" id="manual-crop-open">按比例裁剪…</button>
+            <button type="button" class="preview-action" id="frame-save">保存 PNG…</button>
+            <button type="button" class="preview-action" id="frame-copy">复制图片</button>
+          </div>
+        </div>
+        <figure id="preview-figure" hidden>
+          <img id="preview-image" alt="原视频候选画面">
+          <figcaption class="frame-controls">
+            <button type="button" class="preview-action" id="frame-previous">前一帧</button>
+            <span id="preview-time" class="position"></span>
+            <button type="button" class="preview-action" id="frame-next">后一帧</button>
+          </figcaption>
+        </figure>
+        <p id="frame-review" class="frame-review" role="status" hidden></p>
+        <div class="preview-choices" id="preview-choices" aria-label="候选画面" role="group" hidden></div>
+      </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="manual-crop-dialog" aria-labelledby="manual-crop-title">
+    <header class="preview-header">
+      <h2 id="manual-crop-title">按比例裁剪</h2>
+      <button type="button" class="preview-action" id="manual-crop-close">返回原比例</button>
+    </header>
+    <div class="manual-crop-controls">
+      <label for="manual-crop-ratio">图片比例</label>
+      <select id="manual-crop-ratio">
+        <option value="1:1">方形 1:1</option>
+        <option value="4:3">横版 4:3</option>
+        <option value="9:16">竖版 9:16</option>
+      </select>
+    </div>
+    <p id="manual-crop-help" class="position">拖动裁剪框，也可以用方向键移动。字幕放不全时，请换比例或返回原比例。</p>
+    <div class="manual-crop-stage">
+      <div id="manual-crop-surface" tabindex="0" aria-label="裁剪画面" aria-describedby="manual-crop-help" hidden>
+        <img id="manual-crop-image" alt="待裁剪的原视频画面" draggable="false">
+        <div id="manual-crop-box" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="manual-crop-controls">
+      <label><input type="checkbox" id="manual-crop-confirm" disabled> 已确认字幕完整</label>
+      <div class="preview-tools">
+        <button type="button" class="preview-action" id="manual-crop-copy" disabled>复制裁剪图</button>
+        <button type="button" class="preview-action" id="manual-crop-save" disabled>保存裁剪图…</button>
+      </div>
+    </div>
+    <p id="manual-crop-status" class="position" role="status"></p>
+  </dialog>
+  <dialog id="correction-dialog" aria-labelledby="correction-title">
+    <form id="correction-form">
+      <h2 id="correction-title">修正这次出现的台词</h2>
+      <p id="correction-position" class="position"></p>
+      <div>
+        <p class="position">原始识别</p>
+        <p id="correction-original"></p>
+      </div>
+      <label for="correction-text">修正后的检索文字</label>
+      <textarea id="correction-text" rows="3" required></textarea>
+      <p id="correction-error" class="notice error" role="alert" hidden></p>
+      <div class="preview-tools">
+        <button type="submit" id="correction-save">保存修正</button>
+        <button type="button" id="correction-cancel" class="preview-action">取消</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="subtitle-box-dialog" aria-labelledby="subtitle-box-title">
+    <header class="box-header">
+      <h2 id="subtitle-box-title">设置字幕框</h2>
+      <form method="dialog"><button class="preview-action">关闭</button></form>
+    </header>
+    <div id="build-controls" class="build-controls" hidden>
+      <p id="build-file" class="position"></p>
+      <p id="rebuild-note" class="notice" hidden></p>
+      <label>作品 <input id="build-work" required></label>
+      <label>集数 <input id="build-episode" required></label>
+      <label id="build-source-label">字幕来源
+        <select id="build-source"><option value="ocr">硬字幕（OCR）</option></select>
+      </label>
+      <button type="button" class="preview-action" id="build-ass" hidden>选择 ASS 文件</button>
+      <span id="build-ass-name" class="position" hidden></span>
+      <label id="ass-upgrade-notice" class="notice" hidden>
+        <input type="checkbox" id="ass-upgrade">
+        导入前备份旧索引到 data/backups，并升级到 v3。硬字幕版可继续使用备份，无法读取升级后的索引。
+      </label>
+    </div>
+    <div class="box-controls" id="box-controls" hidden>
+      <label for="box-media" id="box-media-label">视频</label>
+      <select id="box-media"></select>
+      <label for="box-seconds">时间（秒）</label>
+      <input id="box-seconds" type="number" min="0" step="any">
+      <button type="button" id="box-seek" class="preview-action">查看画面</button>
+    </div>
+    <p id="box-message" class="notice" role="status" hidden></p>
+    <div class="build-status" id="build-status" hidden>
+      <progress id="build-progress" aria-label="建库进度"></progress>
+      <button type="button" class="preview-action" id="build-cancel">取消当前集</button>
+    </div>
+    <button type="button" class="preview-action" id="build-continue" hidden>仍要继续</button>
+    <div id="box-workspace" hidden>
+      <div class="box-stage">
+        <div id="box-surface" class="box-surface" tabindex="0" aria-label="字幕框。方向键移动，按住 Shift 调整框大小">
+          <img id="box-image" alt="用于框选字幕区域的视频画面" draggable="false">
+          <div id="box-overlay" class="box-overlay" hidden></div>
+        </div>
+      </div>
+      <footer class="box-footer">
+        <p class="position"><span id="box-region-prompt">拖动框住字幕可能出现的区域。</span><span id="box-current-size"></span></p>
+        <div class="build-actions">
+          <button type="button" class="preview-action" id="box-rebuild" hidden>重新建库本集</button>
+          <button type="button" id="box-save" disabled>保存字幕框</button>
+          <button type="button" class="preview-action" id="build-check" disabled hidden>体检字幕</button>
+          <button type="button" class="preview-action" id="build-start" disabled hidden>开始建库</button>
+        </div>
+      </footer>
+    </div>
+    <label id="empty-check-note" class="notice" hidden>
+      <input type="checkbox" id="empty-check-approval">
+      抽样未找到台词。我已查看画面，仍要建库。
+    </label>
+    <section id="build-check-results" aria-label="字幕体检结果" hidden></section>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "results": [
+    {"text": "示例台词", "occurrences": [
+      {"work": "样例", "episode": "01", "path": "原 视频.mkv", "source_type": "hard_subtitle", "start": 0.25, "end": 0.875},
+      {"work": "样例", "episode": "02", "path": "原 视频.mkv", "source_type": "hard_subtitle", "start": 1.125, "end": 1.875}
+    ]}
+  ]
+}

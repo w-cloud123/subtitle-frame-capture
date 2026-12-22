@@ -1,0 +1,12 @@
+/scratch/
+/.venv/
+__pycache__/
+
+# Local development binaries and downloaded model assets
+/bin/
+/models/
+/dist/
+
+/data/
+/build/
+/rapidocr_onnxruntime/

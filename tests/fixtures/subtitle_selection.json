@@ -1,0 +1,12 @@
+{
+  "samples": [
+    {"time": 0.0, "lines": []},
+    {"time": 0.5, "lines": [{"text": "我能"}]},
+    {"time": 1.0, "lines": [{"text": "我不能"}]},
+    {"time": 1.5, "lines": []}
+  ],
+  "occurrences": [
+    {"text": "我能", "start": 0.375, "end": 0.625},
+    {"text": "我不能", "start": 0.75, "end": 1.25}
+  ]
+}

@@ -1,0 +1,17 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 320
+PlayResY: 180
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sample,Microsoft YaHei,24,&H0000DDFF,&H0000DDFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,8,12,12,12,1
+
+Style: Attachment,SubtitleTool QA Shapes 20261127,24,&H0000DDFF,&H0000DDFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,1,0,8,12,12,12,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:01.50,Sample,,0,0,0,,{\i1}合成,台词\N第二行\h样例
+Dialogue: 0,0:00:01.75,0:00:02.75,Attachment,,0,0,0,,{\an5\pos(228,123)\c&H0000FF&}AAA
+Dialogue: 0,0:00:03.00,0:00:03.75,Sample,,0,0,0,,{\i1}合成,台词\N第二行\h样例
+Comment: 0,0:00:00.50,0:00:01.50,Sample,,0,0,0,,不可入库

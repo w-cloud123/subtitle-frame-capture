@@ -1,0 +1,6 @@
+{
+  "project_directory": "示例 项目",
+  "ffmpeg_stdout": "ffmpeg version 7.1\nbuilt with gcc\n",
+  "git_stdout": "git version 2.54.0.windows.1\n",
+  "ffmpeg_error": "无法启动示例 FFmpeg"
+}
