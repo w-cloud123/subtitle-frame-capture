@@ -1,14 +1,22 @@
 # 台词检索
 
-记得一句台词，却想不起它在哪一集？把本地视频建成台词库，输入原话或大意，就能回到对应画面，逐帧挑选并保存截图。
+**搜你想说的话，让喜欢的角色替你回。**
+
+群里有人说「最后一把，打完就睡」，你想回一句「你上次也是这么说的」。要是这句话恰好出现在一部动画里，画面里的角色还一脸怀疑，发出这张截图就比打字有意思多了。
+
+「台词检索」的灵感就来自聊天和视频评论区里这些恰到好处的梗图。角色说的是剧里的事，配上原本的表情和字幕，放到眼下的对话里，刚好替你说出了心里话。
+
+把喜欢的动画、电影和剧集导入一次，软件会在本地提取字幕，按时间整理成可反复搜索的台词库。下次想接梗，**从你想说的话开始搜**，不用先想起是哪部作品、第几集。看看不同角色怎么说，逐帧挑个最传神的表情，复制带字幕的原片截图，粘贴到聊天框里，或保存成 PNG 留着下次用。
 
 **Windows x64 · 便携整合版 · v0.1.1-unified-rc.3 预发布**
 
 [下载 Windows 桌面包](https://github.com/w-cloud123/subtitle-frame-capture/releases/download/v0.1.1-unified-rc.3/SubtitleTool-Desktop.zip)　·　[全部附件与校验值](https://github.com/w-cloud123/subtitle-frame-capture/releases/tag/v0.1.1-unified-rc.3)　·　[使用指南](https://github.com/w-cloud123/subtitle-frame-capture/blob/v0.1.1-unified-rc.3/GUIDE.md)
 
+## 下载与启动
+
 首次使用只需下载 **SubtitleTool-Desktop.zip**。包内已包含识别和检索模型。完整解压到可写目录，双击 **台词检索.exe**。如系统提示缺少运行环境，请安装 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
 
-## 从第一集到第一张截图
+## 从第一集到第一张梗图
 
 1. 点击「导入视频」，填写作品和集数。建议先用一集确认效果。
 2. 按下表选择字幕来源，点击「开始建库」。同一个库可以收录不同来源的集数。
